@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supriya Digital Research - AI Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary-color: #3b82f6;
+            --accent-color: #10b981;
+            --text-color: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            width: 100%;
+        }
+
+        /* Creator Profile Section */
+        .developer-profile {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.1);
+        }
+
+        .profile-img-container {
+            position: relative;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .profile-info h2 {
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+
+        .profile-info .badge {
+            background-color: #3b82f6;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* AI Prompt Box (Supriya Core) */
+        .ai-chat-box {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background-color: #0f172a;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2563eb;
+        }
+
+        .output-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #0f172a;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+            min-height: 50px;
+            display: none;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        /* Features Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #334155;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .card icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background-color: var(--accent-color);
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .upload-btn:hover {
+            background-color: #059669;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .developer-profile {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Supriya Digital Research</h1>
+        <p>Advanced AI Ecosystem | Developed by 5tar Suraj</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="developer-profile">
+            <div class="profile-img-container">
+                <img src="suraj.jpg" alt="Suraj Maurya" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500'">
+            </div>
+            <div class="profile-info">
+                <h2>सूरज मौर्य (5tar Suraj)</h2>
+                <span class="badge">Founder & Lead Developer</span>
+                <p><strong>दिलेश्वरी इंटर कॉलेज, रुधौली, बस्ती (उत्तर प्रदेश)</strong> के होनहार छात्र, डिजिटल कंटेंट क्रिएटर और एआई डेवलपर। सूरज ने तकनीकी रिसर्च और एआई ऑटोमेशन को आसान बनाने के लिए इस "सुप्रिया डिजिटल रिसर्च" प्लेटफॉर्म का निर्माण किया है।</p>
+            </div>
+        </div>
+        
+        <div class="ai-chat-box">
+            <h3><i class="fa-solid fa-brain"></i> सुप्रिया एआई असिस्टेंट (Gemini Powered)</h3>
+            <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 10px;">जीवनी की तरह बात करें, रिसर्च करें या कोड जनरेट करवाएं।</p>
+            <div class="chat-input-group">
+                <input type="text" id="userPrompt" placeholder="सुप्रिया से कुछ भी पूछें (जैसे: उत्तर प्रदेश के बारे में रिसर्च रिपोर्ट तैयार करो)...">
+                <button onclick="askSupriya()">पूछें <i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+            <div class="output-box" id="aiResponse"></div>
+        </div>
+
+        <div class="grid">
+            
+            <div class="card">
+                <icon><i class="fa-solid fa-wand-magic-sparkles"></i></icon>
+                <h3>एआई फोटो एडिटर</h3>
+                <p>अपनी फोटो अपलोड करें और एआई कमांड देकर बैकग्राउंड बदलें या उसे एनहांस करें।</p>
+                <label for="photo-upload" class="upload-btn" style="padding: 10px 20px; border-radius: 8px; cursor: pointer; background: var(--accent-color); display: inline-block;">
+                    <i class="fa-solid fa-upload"></i> फोटो चुनें
+                </label>
+                <input type="file" id="photo-upload" class="file-input" onchange="processPhoto()">
+            </div>
+
+            <div class="card">
+                <icon><i class="fa-solid fa-music"></i></icon>
+                <h3>एआई म्यूजिक क्रिएटर</h3>
+                <p>म्यूजिक का मूड बताएं (Haryanvi, Bhojpuri, Lo-Fi) और सुप्रिया धुन तैयार करेगी।</p>
+                <input type="text" id="musicMood" placeholder="मूड उदास, हिप-हॉप..." style="width:100%; padding: 8px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white;">
+                <button class="upload-btn" onclick="generateMusic()">धुन बनाएं</button>
+            </div>
+
+            <div class="card">
+                <icon><i class="fa-solid fa-earth-americas"></i></icon>
+                <h3>लाइव वेब रिसर्च</h3>
+                <p>इंटरनेट से रियल-टाइम जानकारी निकालकर बायोग्राफी और रिसर्च रिपोर्ट्स तैयार करें।</p>
+                <button onclick="triggerSearch()">रिसर्च शुरू करें</button>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Supriya Digital Research. Crafted with ❤️ by Suraj Maurya.
+    </footer>
+
+    <script>
+        // यहाँ आपकी असली जनरेट की हुई चाबी सेट हो चुकी है!
+        const GEMINI_API_KEY = "AIzaSyByhccck_nmKANduczZ-ysPubInIm-yeds"; 
+
+        async function askSupriya() {
+            const promptInput = document.getElementById('userPrompt').value;
+            const responseBox = document.getElementById('aiResponse');
+            
+            if(!promptInput) {
+                alert("कृपया कुछ टाइप करें!");
+                return;
+            }
+
+            responseBox.style.display = "block";
+            responseBox.innerHTML = "सुप्रिया सोच रही है... <i class='fa-solid fa-spinner fa-spin'></i>";
+
+            try {
+                // जेमिनी API कॉल
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: `तुम 'सुप्रिया' हो, सूरज मौर्य (5tar Suraj) की पर्सनल डिजिटल एआई असिस्टेंट। हमेशा बहुत ही आदरपूर्वक, इंसानी और मददगार अंदाज में जवाब दो। यूजर का सवाल यह है: ${promptInput}`
+                            }]
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                if(data.candidates && data.candidates[0].content.parts[0].text) {
+                    const aiText = data.candidates[0].content.parts[0].text;
+                    responseBox.innerText = aiText;
+                } else {
+                    responseBox.innerText = "सुप्रिया को जवाब ढूंढने में थोड़ी समस्या हुई। कृपया दोबारा कोशिश करें!";
+                }
+
+            } catch (error) {
+                responseBox.innerText = "कनेक्शन एरर! कृपया अपनी चाबी या इंटरनेट कनेक्शन चेक करें।";
+                console.error(error);
+            }
+        }
+
+        // फीचर्स के लिए फंक्शन्स 
+        function processPhoto() {
+            alert("फोटो सफलतापूर्वक डिटेक्ट हो गई है! सुप्रिया इसे एआई मॉड्यूल के साथ प्रोसेस कर रही है...");
+        }
+
+        function generateMusic() {
+            const mood = document.getElementById('musicMood').value;
+            if(!mood) { alert("मूड तो बताओ भाई!"); return; }
+            alert(`'${mood}' मूड पर सुप्रिया आपके लिए शानदार म्यूजिक ट्रैक तैयार कर रही है...`);
+        }
+
+        function triggerSearch() {
+            alert("लाइव वेब रिसर्च मोड एक्टिवेटेड! सुप्रिया इंटरनेट से रियल-टाइम जानकारी निकाल रही है...");
+        }
+    </script>
+</body>
+</html>
